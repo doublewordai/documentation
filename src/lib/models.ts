@@ -42,6 +42,8 @@ export interface Model {
     realtime: ModelPricing | null  // Real-time API
   }
   cachePricing?: ModelCachePricing | null
+  /** Weight precision the model is served at, e.g. "FP8". */
+  quantization?: string
 }
 
 export interface ModelsResponse {
@@ -106,6 +108,7 @@ interface RawModel {
   cache_pricing?: RawCachePricing
   metadata?: {
     display_category?: string
+    quantization?: string
     provider?: string
     provider_id?: string
     provider_slug?: string
@@ -166,6 +169,7 @@ export function transformModels(
       description: m.description,
       type: formatModelType(m.metadata?.display_category || m.overwrite_type || m.model_type),
       capabilities: m.capabilities || [],
+      quantization: m.metadata?.quantization || undefined,
       supportedReasoningEfforts,
       pricing: {
         async: asyncTariff ? {

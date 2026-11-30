@@ -282,7 +282,7 @@ describe("renderModelsIndexMarkdown", () => {
   it("shows model-specific cache-read multipliers and unsupported fallbacks", () => {
     const markdown = renderModelsIndexMarkdown([
       {
-        name: "Enabled", slug: "enabled", id: "enabled", rawName: "Enabled", type: "Generation", capabilities: [], playgroundUrl: "https://example.com/enabled", cacheReadPricePer1M: "\\$0.10", cacheReadMultiplier: 0.1,
+        name: "Enabled", slug: "enabled", id: "enabled", rawName: "Enabled", type: "Generation", capabilities: [], quantization: "FP8", playgroundUrl: "https://example.com/enabled", cacheReadPricePer1M: "\\$0.10", cacheReadMultiplier: 0.1,
         pricing: [
           { priority: "Realtime", inputTokensPer1M: "\\$1.00", outputTokensPer1M: "\\$2.00", cacheReadPricePer1M: "\\$0.10" },
           { priority: "Async", inputTokensPer1M: "\\$0.50", outputTokensPer1M: "\\$1.00", cacheReadPricePer1M: "\\$0.05" },
@@ -296,11 +296,11 @@ describe("renderModelsIndexMarkdown", () => {
       },
     ]);
 
-    expect(markdown).toContain("| Model | Realtime | Async | Batch (24h) |");
+    expect(markdown).toContain("| Model | Realtime | Async | Batch (24h) | Precision |");
     expect(markdown).not.toContain("| Provider |");
     expect(markdown).not.toContain("Cache&nbsp;read");
-    expect(markdown).toContain("| [Enabled](/inference-api/models/enabled) | \\$1.00 / \\$0.10 / \\$2.00 | \\$0.50 / \\$0.05 / \\$1.00 | — |");
-    expect(markdown).toContain("| [Unsupported](/inference-api/models/unsupported) | \\$0.80 / \\$0.80 / \\$1.60 | — | — |");
+    expect(markdown).toContain("| [Enabled](/inference-api/models/enabled) | \\$1.00 / \\$0.10 / \\$2.00 | \\$0.50 / \\$0.05 / \\$1.00 | — | FP8 |");
+    expect(markdown).toContain("| [Unsupported](/inference-api/models/unsupported) | \\$0.80 / \\$0.80 / \\$1.60 | — | — | — |");
     expect(markdown).not.toContain("❌ Prompt caching is not supported for this model.");
     expect(markdown).not.toContain("90% discount");
   });
@@ -324,6 +324,7 @@ describe("renderModelArtifactMarkdown", () => {
       iconUrl: "https://example.com/icon.png",
       type: "chat",
       capabilities: ["reasoning"],
+      quantization: "FP8",
       reasoningEfforts: {
         chatCompletions: ["none", "medium", "high"],
         responses: ["low", "high"],
@@ -350,6 +351,7 @@ describe("renderModelArtifactMarkdown", () => {
     expect(markdown).toContain("| Async | $0.05 | $0.01 | $0.08 |");
     expect(markdown).not.toContain("**Model ID:** `Qwen/Test`");
     expect(markdown).toContain("**Type:** chat");
+    expect(markdown).toContain("**Precision:** FP8 weights");
     expect(markdown).toContain("**Cache read:** \\$0.10 per 1M input tokens (0.1× standard input price)");
     expect(markdown).toContain("Model body content");
     expect(markdown).toContain("## Reasoning efforts");
@@ -374,6 +376,7 @@ describe("renderModelArtifactMarkdown", () => {
 
     expect(markdown).not.toContain("## Reasoning efforts");
     expect(markdown).not.toContain("**Cache read:**");
+    expect(markdown).not.toContain("**Precision:**");
   });
 
   it("repeats the input price when cache reads are unsupported", () => {

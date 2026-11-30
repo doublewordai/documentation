@@ -40,6 +40,7 @@ export type ModelArtifact = {
   type: string;
   description?: string;
   capabilities: string[];
+  quantization?: string;
   cacheReadPricePer1M?: string;
   cacheReadMultiplier?: number;
   reasoningEfforts?: {
@@ -180,6 +181,7 @@ function toModelArtifact(model: Model): ModelArtifact {
     type: model.type,
     description: model.description,
     capabilities: model.capabilities,
+    quantization: model.quantization,
     ...(cacheReadMultiplier !== undefined && model.pricing.realtime
       ? {
           cacheReadPricePer1M: formatPricePer1M(
@@ -255,10 +257,10 @@ export function renderModelsIndexMarkdown(artifacts: ModelArtifact[], body?: unk
   };
 
   const overviewTable = [
-    "| Model | Realtime | Async | Batch (24h) |",
-    "|-------|----------|-------|-------------|",
+    "| Model | Realtime | Async | Batch (24h) | Precision |",
+    "|-------|----------|-------|-------------|-----------|",
     ...artifacts.map((artifact) => {
-      return `| [${artifact.name}](${getModelArtifactPath(artifact.slug)}) | ${formatTierCell(artifact, "Realtime")} | ${formatTierCell(artifact, "Async")} | ${formatTierCell(artifact, "Batch (24h)")} |`;
+      return `| [${artifact.name}](${getModelArtifactPath(artifact.slug)}) | ${formatTierCell(artifact, "Realtime")} | ${formatTierCell(artifact, "Async")} | ${formatTierCell(artifact, "Batch (24h)")} | ${artifact.quantization ? escapeMarkdownTableCell(artifact.quantization) : "—"} |`;
     }),
   ].join("\n");
 
@@ -278,6 +280,7 @@ export function renderModelArtifactMarkdown(artifact: ModelArtifact): string {
     capabilities.length > 0
       ? `- **Capabilities:** ${capabilities.map((capability) => `\`${capability}\``).join(", ")}`
       : "",
+    artifact.quantization ? `- **Precision:** ${artifact.quantization} weights` : "",
     artifact.cacheReadPricePer1M !== undefined
       && artifact.cacheReadMultiplier !== undefined
       ? `- **Cache read:** ${artifact.cacheReadPricePer1M} per 1M input tokens (${artifact.cacheReadMultiplier}× standard input price). See [prompt caching](/inference-api/prompt-caching).`
