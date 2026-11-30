@@ -282,7 +282,7 @@ describe("renderModelsIndexMarkdown", () => {
   it("shows model-specific cache-read multipliers and unsupported fallbacks", () => {
     const markdown = renderModelsIndexMarkdown([
       {
-        name: "Enabled", slug: "enabled", id: "enabled", rawName: "Enabled", type: "Generation", capabilities: [], quantization: "FP8", playgroundUrl: "https://example.com/enabled", cacheReadPricePer1M: "\\$0.10", cacheReadMultiplier: 0.1,
+        name: "Enabled", slug: "enabled", id: "enabled", rawName: "Enabled", type: "Generation", capabilities: [], quantization: "fp8", playgroundUrl: "https://example.com/enabled", cacheReadPricePer1M: "\\$0.10", cacheReadMultiplier: 0.1,
         pricing: [
           { priority: "Realtime", inputTokensPer1M: "\\$1.00", outputTokensPer1M: "\\$2.00", cacheReadPricePer1M: "\\$0.10" },
           { priority: "Async", inputTokensPer1M: "\\$0.50", outputTokensPer1M: "\\$1.00", cacheReadPricePer1M: "\\$0.05" },
@@ -324,7 +324,7 @@ describe("renderModelArtifactMarkdown", () => {
       iconUrl: "https://example.com/icon.png",
       type: "chat",
       capabilities: ["reasoning"],
-      quantization: "FP8",
+      quantization: "fp8",
       reasoningEfforts: {
         chatCompletions: ["none", "medium", "high"],
         responses: ["low", "high"],
