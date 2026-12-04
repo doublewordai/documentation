@@ -1,6 +1,7 @@
 import type {MetadataRoute} from 'next'
 import {sanityFetch} from '@/sanity/lib/client'
 import {getModelArtifacts} from '@/lib/model-artifacts'
+import {getOgCard} from '@/lib/og-cards'
 
 const SITE_URL = 'https://docs.doubleword.ai'
 
@@ -8,8 +9,13 @@ const SITE_URL = 'https://docs.doubleword.ai'
 const ALL_DOCS_QUERY = `*[_type == "docPage" && defined(slug.current) && defined(product->slug.current)] {
   "productSlug": product->slug.current,
   "slug": slug.current,
-  _updatedAt
+  _updatedAt,
+  body,
+  "imageUrls": images[].asset->url
 }`
+
+// Sanity CDN image links written straight into the markdown body
+const CDN_IMAGE = /https:\/\/cdn\.sanity\.io\/images\/[^\s)"'<>]+/g
 
 // Query all products
 const ALL_PRODUCTS_QUERY = `*[_type == "product" && defined(slug.current)] {
@@ -21,6 +27,8 @@ type DocPageResult = {
   productSlug: string
   slug: string
   _updatedAt: string
+  body?: string | null
+  imageUrls?: (string | null)[] | null
 }
 
 type ProductResult = {
@@ -60,6 +68,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     lastModified: new Date(doc._updatedAt),
     changeFrequency: 'monthly' as const,
     priority: 0.8,
+    images: [
+      ...new Set([
+        ...[getOgCard(doc.slug)?.url].filter((u): u is string => !!u),
+        ...(doc.imageUrls ?? []).filter((u): u is string => !!u),
+        ...(typeof doc.body === 'string' ? doc.body.match(CDN_IMAGE) ?? [] : []),
+      ]),
+    ],
   }))
 
   const modelRoutes: MetadataRoute.Sitemap = [

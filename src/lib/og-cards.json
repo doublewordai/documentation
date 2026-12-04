@@ -1,0 +1,188 @@
+{
+  "integrations/agno": {
+    "file": "agno-doubleword-integration.png",
+    "title": "Agno on Doubleword",
+    "alt": "Agno and Doubleword logos. Run agents in your own cloud on secure inference",
+    "description": "Agno on Doubleword. Run agents in your own cloud on secure inference. Integration guide for running Agno with Doubleword's open-model inference API."
+  },
+  "integrations/arize-ax": {
+    "file": "arize-ax-doubleword-integration.png",
+    "title": "Arize AX on Doubleword",
+    "alt": "Arize AX and Doubleword logos. Evaluate every agent trace at wholesale prices",
+    "description": "Arize AX on Doubleword. Evaluate every agent trace at wholesale prices. Integration guide for running Arize AX with Doubleword's open-model inference API."
+  },
+  "integrations/arize-phoenix": {
+    "file": "arize-phoenix-doubleword-integration.png",
+    "title": "Arize Phoenix on Doubleword",
+    "alt": "Arize Phoenix and Doubleword logos. Deploy open source tracing for open weight models",
+    "description": "Arize Phoenix on Doubleword. Deploy open source tracing for open weight models. Integration guide for running Arize Phoenix with Doubleword's open-model inference API."
+  },
+  "integrations/atomic-agents": {
+    "file": "atomic-agents-doubleword-integration.png",
+    "title": "atomic-agents on Doubleword",
+    "alt": "atomic-agents and Doubleword logos. Compose modular agent pipelines on open models",
+    "description": "atomic-agents on Doubleword. Compose modular agent pipelines on open models. Integration guide for running atomic-agents with Doubleword's open-model inference API."
+  },
+  "integrations/betterdb": {
+    "file": "betterdb-doubleword-integration.png",
+    "title": "BetterDB on Doubleword",
+    "alt": "BetterDB and Doubleword logos. Give your agents memory that remembers everything",
+    "description": "BetterDB on Doubleword. Give your agents memory that remembers everything. Integration guide for running BetterDB with Doubleword's open-model inference API."
+  },
+  "integrations/crewai": {
+    "file": "crewai-doubleword-integration.png",
+    "title": "CrewAI on Doubleword",
+    "alt": "CrewAI and Doubleword logos. Captain crews of open weight agents",
+    "description": "CrewAI on Doubleword. Captain crews of open weight agents. Integration guide for running CrewAI with Doubleword's open-model inference API."
+  },
+  "integrations/daytona": {
+    "file": "daytona-doubleword-integration.png",
+    "title": "Daytona on Doubleword",
+    "alt": "Daytona and Doubleword logos. Continuously generate and run code in secure sandboxes",
+    "description": "Daytona on Doubleword. Continuously generate and run code in secure sandboxes. Integration guide for running Daytona with Doubleword's open-model inference API."
+  },
+  "integrations/experiential": {
+    "file": "experiential-doubleword-integration.png",
+    "title": "Experiential on Doubleword",
+    "alt": "Experiential and Doubleword logos. Limitless open model intelligence at flex pricing",
+    "description": "Experiential on Doubleword. Limitless open model intelligence at flex pricing. Integration guide for running Experiential with Doubleword's open-model inference API."
+  },
+  "integrations/factory-droid": {
+    "file": "factory-droid-doubleword-integration.png",
+    "title": "Factory on Doubleword",
+    "alt": "Factory and Doubleword logos. Power your autonomous software factory on open weight intelligence",
+    "description": "Factory on Doubleword. Power your autonomous software factory on open weight intelligence. Integration guide for running Factory with Doubleword's open-model inference API."
+  },
+  "integrations/google-adk": {
+    "file": "google-adk-doubleword-integration.png",
+    "title": "Google ADK on Doubleword",
+    "alt": "Google ADK and Doubleword logos. Build production agents on production-grade inference",
+    "description": "Google ADK on Doubleword. Build production agents on production-grade inference. Integration guide for running Google ADK with Doubleword's open-model inference API."
+  },
+  "integrations/langchain": {
+    "file": "langchain-doubleword-integration.png",
+    "title": "LangChain on Doubleword",
+    "alt": "LangChain and Doubleword logos. Govern and organise open-weight agents with ease",
+    "description": "LangChain on Doubleword. Govern and organise open-weight agents with ease. Integration guide for running LangChain with Doubleword's open-model inference API."
+  },
+  "integrations/langsmith": {
+    "file": "langsmith-doubleword-integration.png",
+    "title": "LangSmith on Doubleword",
+    "alt": "LangSmith and Doubleword logos. Observe, track and debug thousands of agent runs for cheap",
+    "description": "LangSmith on Doubleword. Observe, track and debug thousands of agent runs for cheap. Integration guide for running LangSmith with Doubleword's open-model inference API."
+  },
+  "integrations/langwatch": {
+    "file": "langwatch-doubleword-integration.png",
+    "title": "LangWatch on Doubleword",
+    "alt": "LangWatch and Doubleword logos. Test, simulate and fix agent behaviour at scale",
+    "description": "LangWatch on Doubleword. Test, simulate and fix agent behaviour at scale. Integration guide for running LangWatch with Doubleword's open-model inference API."
+  },
+  "integrations/llamaindex": {
+    "file": "llamaindex-doubleword-integration.png",
+    "title": "LlamaIndex on Doubleword",
+    "alt": "LlamaIndex and Doubleword logos. Turn whole document archives into AI-ready context",
+    "description": "LlamaIndex on Doubleword. Turn whole document archives into AI-ready context. Integration guide for running LlamaIndex with Doubleword's open-model inference API."
+  },
+  "integrations/mastra": {
+    "file": "mastra-doubleword-integration.png",
+    "title": "Mastra on Doubleword",
+    "alt": "Mastra and Doubleword logos. Build TypeScript agents that reason, remember and act",
+    "description": "Mastra on Doubleword. Build TypeScript agents that reason, remember and act. Integration guide for running Mastra with Doubleword's open-model inference API."
+  },
+  "integrations/mem0": {
+    "file": "mem0-doubleword-integration.png",
+    "title": "mem0 on Doubleword",
+    "alt": "mem0 and Doubleword logos. Turn every past conversation into memory with bulk extraction",
+    "description": "mem0 on Doubleword. Turn every past conversation into memory with bulk extraction. Integration guide for running mem0 with Doubleword's open-model inference API."
+  },
+  "integrations/microsoft-agent-framework": {
+    "file": "microsoft-agent-framework-doubleword-integration.png",
+    "title": "Microsoft Agent Framework on Doubleword",
+    "alt": "Microsoft Agent Framework and Doubleword logos. Build multi-agent workflows in Python and .NET",
+    "description": "Microsoft Agent Framework on Doubleword. Build multi-agent workflows in Python and .NET. Integration guide for running Microsoft Agent Framework with Doubleword's open-model inference API."
+  },
+  "integrations/openai-agents": {
+    "file": "openai-agents-doubleword-integration.png",
+    "title": "OpenAI Agents SDK on Doubleword",
+    "alt": "OpenAI Agents SDK and Doubleword logos. Use the OpenAI Agents SDK with open models",
+    "description": "OpenAI Agents SDK on Doubleword. Use the OpenAI Agents SDK with open models. Integration guide for running OpenAI Agents SDK with Doubleword's open-model inference API."
+  },
+  "integrations/openclaw": {
+    "file": "openclaw-doubleword-integration.png",
+    "title": "OpenClaw on Doubleword",
+    "alt": "OpenClaw and Doubleword logos. Task an always-on, open-weight personal assistant on secure inference",
+    "description": "OpenClaw on Doubleword. Task an always-on, open-weight personal assistant on secure inference. Integration guide for running OpenClaw with Doubleword's open-model inference API."
+  },
+  "integrations/opencode": {
+    "file": "opencode-doubleword-integration.png",
+    "title": "Opencode on Doubleword",
+    "alt": "Opencode and Doubleword logos. Refactor entire repos with the open source coding agent",
+    "description": "Opencode on Doubleword. Refactor entire repos with the open source coding agent. Integration guide for running Opencode with Doubleword's open-model inference API."
+  },
+  "integrations/hermes": {
+    "file": "hermes-doubleword-integration.png",
+    "title": "Hermes Agent on Doubleword",
+    "alt": "Hermes Agent and Doubleword logos. Grow a self-improving agent on scalable open-weight inference",
+    "description": "Hermes Agent on Doubleword. Grow a self-improving agent on scalable open-weight inference. Integration guide for running Hermes Agent with Doubleword's open-model inference API."
+  },
+  "integrations/pi": {
+    "file": "pi-doubleword-integration.png",
+    "title": "Pi on Doubleword",
+    "alt": "Pi and Doubleword logos. Make Pi your own and plug in any open model",
+    "description": "Pi on Doubleword. Make Pi your own and plug in any open model. Integration guide for running Pi with Doubleword's open-model inference API."
+  },
+  "integrations/superqode": {
+    "file": "superqode-doubleword-integration.png",
+    "title": "SuperQode on Doubleword",
+    "alt": "SuperQode and Doubleword logos. Reshape your harness to your tasks and choose open models to match",
+    "description": "SuperQode on Doubleword. Reshape your harness to your tasks and choose open models to match. Integration guide for running SuperQode with Doubleword's open-model inference API."
+  },
+  "integrations/pydantic-ai": {
+    "file": "pydantic-ai-doubleword-integration.png",
+    "title": "PydanticAI on Doubleword",
+    "alt": "PydanticAI and Doubleword logos. Build type-safe agents on secure inference",
+    "description": "PydanticAI on Doubleword. Build type-safe agents on secure inference. Integration guide for running PydanticAI with Doubleword's open-model inference API."
+  },
+  "integrations/qdrant": {
+    "file": "qdrant-doubleword-integration.png",
+    "title": "Qdrant on Doubleword",
+    "alt": "Qdrant and Doubleword logos. Evaluate retrieval-augmented generation in bulk",
+    "description": "Qdrant on Doubleword. Evaluate retrieval-augmented generation in bulk. Integration guide for running Qdrant with Doubleword's open-model inference API."
+  },
+  "integrations/rig": {
+    "file": "rig-doubleword-integration.png",
+    "title": "Rig on Doubleword",
+    "alt": "Rig and Doubleword logos. Build memory-safe Rust agents on reliable inference",
+    "description": "Rig on Doubleword. Build memory-safe Rust agents on reliable inference. Integration guide for running Rig with Doubleword's open-model inference API."
+  },
+  "integrations/smolagents": {
+    "file": "smolagents-doubleword-integration.png",
+    "title": "smolagents on Doubleword",
+    "alt": "smolagents and Doubleword logos. Run frontier open agents in a few lines of Python",
+    "description": "smolagents on Doubleword. Run frontier open agents in a few lines of Python. Integration guide for running smolagents with Doubleword's open-model inference API."
+  },
+  "integrations/strix": {
+    "file": "strix-doubleword-integration.png",
+    "title": "Strix on Doubleword",
+    "alt": "Strix and Doubleword logos. Detect hard-to-find vulnerabilities in every line of code, for less",
+    "description": "Strix on Doubleword. Detect hard-to-find vulnerabilities in every line of code, for less. Integration guide for running Strix with Doubleword's open-model inference API."
+  },
+  "integrations/supermemory": {
+    "file": "supermemory-doubleword-integration.png",
+    "title": "Supermemory on Doubleword",
+    "alt": "Supermemory and Doubleword logos. Continuously update memory with batch background consolidation",
+    "description": "Supermemory on Doubleword. Continuously update memory with batch background consolidation. Integration guide for running Supermemory with Doubleword's open-model inference API."
+  },
+  "integrations/vercel-ai": {
+    "file": "vercel-ai-doubleword-integration.png",
+    "title": "Vercel AI SDK on Doubleword",
+    "alt": "Vercel AI SDK and Doubleword logos. Add Doubleword to any AI SDK app",
+    "description": "Vercel AI SDK on Doubleword. Add Doubleword to any AI SDK app. Integration guide for running Vercel AI SDK with Doubleword's open-model inference API."
+  },
+  "integrations/warp": {
+    "file": "warp-doubleword-integration.png",
+    "title": "Warp on Doubleword",
+    "alt": "Warp and Doubleword logos. Automate your code creation on the best open models",
+    "description": "Warp on Doubleword. Automate your code creation on the best open models. Integration guide for running Warp with Doubleword's open-model inference API."
+  }
+}
