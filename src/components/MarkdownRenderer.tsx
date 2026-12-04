@@ -151,6 +151,9 @@ export async function MarkdownRenderer({
     // Use Sanity's alt text if available, otherwise fall back to markdown alt
     const altText = imageData?.alt || alt || "";
     const caption = imageData?.caption;
+    // Sanity CDN URLs carry the size (…-1724x1080.png); set it so the page doesn't jump as images load.
+    const size = srcString?.match(/-(\d+)x(\d+)\.\w+(?:[/?]|$)/);
+    const dims = size ? { width: Number(size[1]), height: Number(size[2]) } : {};
 
     if (caption) {
       return (
@@ -158,7 +161,10 @@ export async function MarkdownRenderer({
           <img
             src={srcString}
             alt={altText}
-            className="rounded-lg w-full"
+            className="rounded-lg w-full h-auto"
+            loading="lazy"
+            decoding="async"
+            {...dims}
             {...props}
           />
           <figcaption className="mt-2 text-sm text-gray-600 dark:text-gray-400 text-center italic">
@@ -172,7 +178,10 @@ export async function MarkdownRenderer({
       <img
         src={srcString}
         alt={altText}
-        className="rounded-lg w-full my-6"
+        className="rounded-lg w-full h-auto my-6"
+        loading="lazy"
+        decoding="async"
+        {...dims}
         {...props}
       />
     );

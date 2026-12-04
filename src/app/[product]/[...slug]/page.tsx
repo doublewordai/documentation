@@ -13,6 +13,7 @@ import ModelSelector from "@/components/ModelSelector";
 import ExpandableSearch from "@/components/ExpandableSearch";
 import ModelIdentifier from "@/components/ModelIdentifier";
 import ModelCatalogTable from "@/components/ModelCatalogTable";
+import { getOgCard, ogCardJsonLd } from "@/lib/og-cards";
 import {
   findExternalDocBySlug,
   getExternalDocStaticParams,
@@ -156,6 +157,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const description =
     resolvedDoc.description || `${resolvedDoc.title} - ${resolvedDoc.product.name} documentation`;
 
+  const card = getOgCard(docSlug);
+  const ogImages = card
+    ? [{ url: card.url, width: 1200, height: 630, alt: card.alt, type: "image/png" }]
+    : undefined;
+
   return {
     title,
     description,
@@ -168,11 +174,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       url: canonicalUrl,
       siteName: "Doubleword Documentation",
       type: "article",
+      images: ogImages,
     },
     twitter: {
-      card: "summary",
+      card: ogImages ? "summary_large_image" : "summary",
       title,
       description,
+      images: ogImages,
     },
   };
 }
@@ -263,8 +271,16 @@ export default async function DocPage({ params }: Props) {
     ? toGitHubUrl(resolvedDoc.externalSource)
     : null;
 
+  const ogJsonLd = ogCardJsonLd(docSlug);
+
   return (
     <div className="relative w-full min-h-screen flex flex-col">
+      {ogJsonLd && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(ogJsonLd).replace(/</g, "\\u003c") }}
+        />
+      )}
       {/* Subtle grid pattern background */}
       <div
         className="absolute inset-0 pointer-events-none"
