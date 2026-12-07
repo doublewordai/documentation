@@ -154,10 +154,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const canonicalUrl =
     resolvedDoc.linkedPost?.canonicalUrl || `${SITE_URL}/${productSlug}/${docSlug}`;
   const title = `${resolvedDoc.title} | ${resolvedDoc.product.name} | Doubleword Docs`;
-  const description =
-    resolvedDoc.description || `${resolvedDoc.title} - ${resolvedDoc.product.name} documentation`;
-
   const card = getOgCard(docSlug);
+  const description =
+    resolvedDoc.description ||
+    card?.description ||
+    `${resolvedDoc.title} - ${resolvedDoc.product.name} documentation`;
   const ogImages = card
     ? [{ url: card.url, width: 1200, height: 630, alt: card.alt, type: "image/png" }]
     : undefined;
@@ -271,7 +272,14 @@ export default async function DocPage({ params }: Props) {
     ? toGitHubUrl(resolvedDoc.externalSource)
     : null;
 
-  const ogJsonLd = ogCardJsonLd(docSlug);
+  const pageUrl = resolvedDoc.linkedPost?.canonicalUrl || `${SITE_URL}/${productSlug}/${docSlug}`;
+  const ogCard = getOgCard(docSlug);
+  const ogJsonLd = ogCardJsonLd(docSlug, {
+    headline: resolvedDoc.title,
+    description:
+      resolvedDoc.description || ogCard?.description || `${resolvedDoc.title} - ${resolvedDoc.product.name} documentation`,
+    url: pageUrl,
+  });
 
   return (
     <div className="relative w-full min-h-screen flex flex-col">
@@ -367,6 +375,20 @@ export default async function DocPage({ params }: Props) {
                     {resolvedDoc.title}
                   </h1>
                 </header>
+              )}
+
+              {ogCard && (
+                // Plain <img> so crawlers see the card's own /og URL, the same one og:image and the JSON-LD name.
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={`/og/${ogCard.file}`}
+                  alt={ogCard.alt}
+                  width={1200}
+                  height={630}
+                  fetchPriority="high"
+                  className="rounded-lg w-full h-auto mb-8 border"
+                  style={{ borderColor: "var(--sidebar-border)" }}
+                />
               )}
 
               <ApiKeyBanner hasApiKeyPlaceholder={hasApiKeyPlaceholder} />

@@ -8,25 +8,35 @@ export function getOgCard(slug: string) {
   return card && { ...card, url: `${SITE_URL}/og/${card.file}` };
 }
 
-/** schema.org ImageObject so search engines pick up the card's title, credit and rights. */
-export function ogCardJsonLd(slug: string) {
+/** schema.org TechArticle with the card as its image, so search engines treat the card as the page's main image. */
+export function ogCardJsonLd(slug: string, page: { headline: string; description: string; url: string }) {
   const card = getOgCard(slug);
   if (!card) return null;
+  const doubleword = { "@type": "Organization", name: "Doubleword", url: "https://www.doubleword.ai" };
   return {
     "@context": "https://schema.org",
-    "@type": "ImageObject",
-    contentUrl: card.url,
-    url: card.url,
-    name: card.title,
-    caption: card.alt,
-    description: card.description,
-    width: 1200,
-    height: 630,
-    encodingFormat: "image/png",
-    creator: { "@type": "Organization", name: "Doubleword", url: "https://www.doubleword.ai" },
-    creditText: "Doubleword",
-    copyrightNotice: "© 2026 Doubleword",
-    acquireLicensePage: `${SITE_URL}/inference-api/${slug}`,
-    representativeOfPage: true,
+    "@type": "TechArticle",
+    headline: page.headline,
+    description: page.description,
+    url: page.url,
+    mainEntityOfPage: page.url,
+    author: doubleword,
+    publisher: doubleword,
+    image: {
+      "@type": "ImageObject",
+      contentUrl: card.url,
+      url: card.url,
+      name: card.title,
+      caption: card.alt,
+      description: card.description,
+      width: 1200,
+      height: 630,
+      encodingFormat: "image/png",
+      creator: doubleword,
+      creditText: "Doubleword",
+      copyrightNotice: "© 2026 Doubleword",
+      acquireLicensePage: page.url,
+      representativeOfPage: true,
+    },
   };
 }
