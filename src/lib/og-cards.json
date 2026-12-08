@@ -184,5 +184,11 @@
     "title": "Warp on Doubleword",
     "alt": "Warp and Doubleword logos. Automate your code creation on the best open models",
     "description": "Warp on Doubleword. Automate your code creation on the best open models. Integration guide for running Warp with Doubleword's open-model inference API."
+  },
+  "rl-data-curation": {
+    "file": "rl-data-curation-doubleword-workbook.png",
+    "title": "HarborRL on Doubleword",
+    "alt": "HarborRL and Doubleword logos. Find the RL tasks that actually give GRPO a gradient",
+    "description": "HarborRL on Doubleword. Find the RL tasks that actually give GRPO a gradient. Workbook for filtering RL training data by pass@k with the Doubleword Batch API, then training with HarborRL."
   }
 }
