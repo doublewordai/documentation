@@ -297,6 +297,18 @@ const nextConfig: NextConfig = {
         destination: '/control-layer/admin/users-and-groups',
         permanent: true,
       },
+
+      // RL data curation workbook became the HarborRL integration page
+      {
+        source: '/inference-api/rl-data-curation',
+        destination: '/inference-api/integrations/harborrl',
+        permanent: true,
+      },
+      {
+        source: '/inference-api/rl-data-curation.md',
+        destination: '/inference-api/integrations/harborrl.md',
+        permanent: true,
+      },
     ]
   },
 }
