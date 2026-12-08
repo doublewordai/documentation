@@ -45,3 +45,24 @@ describe("model page redirects", () => {
     );
   });
 });
+
+describe("HarborRL redirects", () => {
+  it("sends the old RL data curation workbook URL to the integration page", async () => {
+    const redirects = await nextConfig.redirects?.();
+
+    expect(redirects).toEqual(
+      expect.arrayContaining([
+        {
+          source: "/inference-api/rl-data-curation",
+          destination: "/inference-api/integrations/harborrl",
+          permanent: true,
+        },
+        {
+          source: "/inference-api/rl-data-curation.md",
+          destination: "/inference-api/integrations/harborrl.md",
+          permanent: true,
+        },
+      ]),
+    );
+  });
+});
