@@ -190,5 +190,11 @@
     "title": "HarborRL on Doubleword",
     "alt": "HarborRL and Doubleword logos. Find the RL tasks that actually give GRPO a gradient",
     "description": "HarborRL on Doubleword. Find the RL tasks that actually give GRPO a gradient. Integration guide for curating RL training data with Doubleword batch rollouts and training with HarborRL."
+  },
+  "integrations/agent-relay": {
+    "file": "agent-relay-doubleword-integration.png",
+    "title": "Agent Relay on Doubleword",
+    "alt": "Agent Relay and Doubleword logos. Let your open-model coding agents talk to each other",
+    "description": "Agent Relay on Doubleword. Let your open-model coding agents talk to each other. Integration guide for connecting opencode agents running Doubleword models with Agent Relay, on one machine or across a team."
   }
 }
