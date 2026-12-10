@@ -14,6 +14,7 @@ import ExpandableSearch from "@/components/ExpandableSearch";
 import ModelIdentifier from "@/components/ModelIdentifier";
 import ModelCatalogTable from "@/components/ModelCatalogTable";
 import { getOgCard, ogCardJsonLd } from "@/lib/og-cards";
+import { getModelProvider } from "@/lib/model-providers";
 import {
   findExternalDocBySlug,
   getExternalDocStaticParams,
@@ -161,7 +162,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     `${resolvedDoc.title} - ${resolvedDoc.product.name} documentation`;
   const ogImages = card
     ? [{ url: card.url, width: 1200, height: 630, alt: card.alt, type: "image/png" }]
-    : undefined;
+    : modelArtifact
+      ? [{
+          url: `${SITE_URL}/og/models/${modelArtifact.slug}`,
+          width: 1200,
+          height: 630,
+          alt: `${modelArtifact.name} on Doubleword`,
+          type: "image/png",
+        }]
+      : undefined;
 
   return {
     title,
@@ -260,8 +269,10 @@ export default async function DocPage({ params }: Props) {
     content = modelsIndexSections.beforeCatalog;
   }
   if (productSlug === "inference-api" && modelArtifact) {
-    content = renderModelArtifactMarkdown(modelArtifact);
+    // The page renders the title itself (with the provider logo), so drop the markdown's "# Name" line.
+    content = renderModelArtifactMarkdown(modelArtifact).replace(/^# .*\n+/, "");
   }
+  const modelProvider = modelArtifact ? getModelProvider(modelArtifact.providerName) : null;
   const images = resolvedDoc.linkedPost?.images || resolvedDoc.images;
   const videoUrl = resolvedDoc.linkedPost?.videoUrl;
   const hasApiKeyPlaceholder =
@@ -392,6 +403,35 @@ export default async function DocPage({ params }: Props) {
               )}
 
               <ApiKeyBanner hasApiKeyPlaceholder={hasApiKeyPlaceholder} />
+
+              {modelArtifact && (
+                <header className="mb-6 flex items-center gap-4">
+                  {modelProvider?.logo && (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={modelProvider.logo}
+                      alt={`${modelProvider.name} logo`}
+                      width={56}
+                      height={56}
+                      className="rounded-xl border shrink-0"
+                      style={{ borderColor: "var(--sidebar-border)" }}
+                    />
+                  )}
+                  <div className="min-w-0">
+                    <h1
+                      className="text-3xl sm:text-4xl font-bold tracking-tight"
+                      style={{ color: "var(--foreground)" }}
+                    >
+                      {modelArtifact.name}
+                    </h1>
+                    {modelProvider && (
+                      <p className="text-sm mt-1" style={{ color: "var(--text-muted)" }}>
+                        by {modelProvider.name}
+                      </p>
+                    )}
+                  </div>
+                </header>
+              )}
 
               {modelArtifact && <ModelIdentifier value={modelArtifact.rawName} />}
 

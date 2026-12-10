@@ -26,6 +26,10 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   reactCompiler: true,
+  // The model share card route reads its fonts and logos from disk; ship them with the function.
+  outputFileTracingIncludes: {
+    "/og/models/[slug]": ["./src/assets/fonts/**", "./public/model-logos/**", "./public/logo-full-white.png"],
+  },
 
   // Apply security response headers to every route.
   async headers() {
