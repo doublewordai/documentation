@@ -12,6 +12,7 @@ import ApiKeyIndicator from "@/components/ApiKeyIndicator";
 import ModelSelector from "@/components/ModelSelector";
 import ExpandableSearch from "@/components/ExpandableSearch";
 import ModelIdentifier from "@/components/ModelIdentifier";
+import PlaygroundButton from "@/components/PlaygroundButton";
 import ModelCatalogTable from "@/components/ModelCatalogTable";
 import { getOgCard, ogCardJsonLd } from "@/lib/og-cards";
 import { getModelProvider } from "@/lib/model-providers";
@@ -269,8 +270,7 @@ export default async function DocPage({ params }: Props) {
     content = modelsIndexSections.beforeCatalog;
   }
   if (productSlug === "inference-api" && modelArtifact) {
-    // The page renders the title itself (with the provider logo), so drop the markdown's "# Name" line.
-    content = renderModelArtifactMarkdown(modelArtifact).replace(/^# .*\n+/, "");
+    content = renderModelArtifactMarkdown(modelArtifact, { forPage: true });
   }
   const modelProvider = modelArtifact ? getModelProvider(modelArtifact.providerName) : null;
   const images = resolvedDoc.linkedPost?.images || resolvedDoc.images;
@@ -405,7 +405,7 @@ export default async function DocPage({ params }: Props) {
               <ApiKeyBanner hasApiKeyPlaceholder={hasApiKeyPlaceholder} />
 
               {modelArtifact && (
-                <header className="mb-6 flex items-center gap-4">
+                <header className="mb-6 flex flex-wrap sm:flex-nowrap items-center gap-4">
                   {modelProvider?.logo && (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img
@@ -417,7 +417,7 @@ export default async function DocPage({ params }: Props) {
                       style={{ borderColor: "var(--sidebar-border)" }}
                     />
                   )}
-                  <div className="min-w-0">
+                  <div className="min-w-0 flex-1">
                     <h1
                       className="text-3xl sm:text-4xl font-bold tracking-tight"
                       style={{ color: "var(--foreground)" }}
@@ -430,6 +430,7 @@ export default async function DocPage({ params }: Props) {
                       </p>
                     )}
                   </div>
+                  <PlaygroundButton href={modelArtifact.playgroundUrl} model={modelArtifact.id} className="shrink-0" />
                 </header>
               )}
 

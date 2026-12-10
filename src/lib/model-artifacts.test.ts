@@ -360,6 +360,21 @@ describe("renderModelArtifactMarkdown", () => {
     expect(markdown).toContain("## Playground");
   });
 
+  it("leaves the title and Playground section to the page header when rendering for the page", () => {
+    const markdown = renderModelArtifactMarkdown(
+      {
+        name: "Page Model", slug: "page-model", id: "page/model", rawName: "page/model", type: "Generation",
+        capabilities: [], playgroundUrl: "https://example.com/playground", description: "Body", pricing: [],
+      },
+      { forPage: true },
+    );
+
+    expect(markdown).not.toContain("# Page Model");
+    expect(markdown).not.toContain("## Playground");
+    expect(markdown).toContain("## Overview");
+    expect(markdown).toContain("## Pricing");
+  });
+
   it("omits reasoning efforts when the model does not advertise them", () => {
     const markdown = renderModelArtifactMarkdown({
       name: "Plain Model",
