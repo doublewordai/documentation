@@ -271,7 +271,14 @@ ${afterCatalog}
 `;
 }
 
-export function renderModelArtifactMarkdown(artifact: ModelArtifact): string {
+/**
+ * Markdown for a model page. With `forPage`, leaves out the title and the Playground section,
+ * which the page renders itself in its header; the .md version keeps both.
+ */
+export function renderModelArtifactMarkdown(
+  artifact: ModelArtifact,
+  { forPage = false }: { forPage?: boolean } = {},
+): string {
   const capabilities = artifact.capabilities || [];
   const metadata = [
     `- **Type:** ${artifact.type}`,
@@ -330,11 +337,14 @@ export function renderModelArtifactMarkdown(artifact: ModelArtifact): string {
     ? `![${artifact.name} icon](${artifact.iconUrl})\n\n`
     : "";
 
+  const body = `${icon}${metadata}
+
+${description}${reasoning}${pricingTable}`;
+  if (forPage) return body;
+
   return `# ${artifact.name}
 
-${icon}${metadata}
-
-${description}${reasoning}${pricingTable}## Playground
+${body}## Playground
 
 Open this model in the [Playground](${artifact.playgroundUrl}).
 `;
