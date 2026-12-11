@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { NextRequest } from "next/server";
-import { middleware } from "./middleware";
+import { unstable_doesMiddlewareMatch } from "next/experimental/testing/server";
+import { config, middleware } from "./middleware";
 
 // Pull the CSP off the response middleware emits for a normal document request.
 function cspFor(
@@ -52,5 +53,24 @@ describe("CSP middleware", () => {
     const second = cspFor().match(/'nonce-([^']+)'/)?.[1];
     expect(first).toBeTruthy();
     expect(first).not.toBe(second);
+  });
+});
+
+describe("middleware matcher", () => {
+  const matches = (url: string) =>
+    unstable_doesMiddlewareMatch({ config, nextConfig: {}, url });
+
+  it("runs on documents and markdown routes", () => {
+    expect(matches("/inference-api/integrations/openclaw")).toBe(true);
+    expect(matches("/")).toBe(true);
+    expect(matches("/inference-api/prompt-caching.md")).toBe(true);
+  });
+
+  it("skips share cards and image files so the CDN can cache them", () => {
+    expect(matches("/og/openclaw-doubleword-integration.png")).toBe(false);
+    expect(matches("/og/models/glm-5-3")).toBe(false);
+    expect(matches("/logo-full-black.png")).toBe(false);
+    expect(matches("/model-logos/zai.png")).toBe(false);
+    expect(matches("/doubleword.svg")).toBe(false);
   });
 });
