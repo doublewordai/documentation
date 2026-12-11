@@ -71,11 +71,12 @@ export function middleware(request: NextRequest) {
 
 export const config = {
   matcher: [
-    // Run on documents, skip static assets / image optimizer / favicon, and
-    // skip prefetches (no nonce needed, and matching them would thrash the
-    // dynamic-rendering cache).
+    // Run on documents, skip static assets / image optimizer / favicon, share
+    // cards (/og/*) and image files, and skip prefetches. Images carry no
+    // scripts, so they need no nonce, and running middleware on them stops the
+    // CDN caching them: every request was a fresh MISS with a new Last-Modified.
     {
-      source: '/((?!_next/static|_next/image|favicon.ico).*)',
+      source: '/((?!_next/static|_next/image|favicon.ico|og/|.*\\.(?:png|jpe?g|gif|svg|webp|avif|ico)$).*)',
       missing: [
         {type: 'header', key: 'next-router-prefetch'},
         {type: 'header', key: 'purpose', value: 'prefetch'},
