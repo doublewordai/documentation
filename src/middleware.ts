@@ -1,4 +1,5 @@
 import {NextRequest, NextResponse} from 'next/server'
+import {prefersMarkdown, STOREFRONT_LINK_HEADER} from '@/lib/zeroclick'
 
 // Per-request nonce CSP.
 //
@@ -33,6 +34,11 @@ import {NextRequest, NextResponse} from 'next/server'
 //   - `https://status.doubleword.ai` for the StatusWidget component, which
 //     fetches `/api/v1/summary` from the public status page to render
 //     live incident status inline in docs pages.
+//
+// ZeroClick agent storefront: `https://cdn.zeroclick.io` (script-src) serves
+// agents.js, which calls `https://api.zeroclick.io` (connect-src) and frames
+// `https://agents.doubleword.ai` (frame-src). The footer badge image is served
+// from `https://agents.doubleword.ai` (img-src).
 function buildCsp(nonce: string): string {
   return [
     "default-src 'self'",
@@ -40,12 +46,12 @@ function buildCsp(nonce: string): string {
     // Google Analytics (gtag.js) host is listed for CSP2 browsers that ignore
     // 'strict-dynamic'; on CSP3 the nonce'd loader covers it. Its beacons/config
     // fetches need google-analytics + analytics.google.com in connect/img-src.
-    `script-src 'self' 'nonce-${nonce}' 'strict-dynamic' https://www.googletagmanager.com`,
+    `script-src 'self' 'nonce-${nonce}' 'strict-dynamic' https://www.googletagmanager.com https://cdn.zeroclick.io`,
     "style-src 'self' 'unsafe-inline'",
-    "img-src 'self' data: blob: https://cdn.sanity.io https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com",
+    "img-src 'self' data: blob: https://cdn.sanity.io https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://agents.doubleword.ai",
     "font-src 'self' data:",
-    "connect-src 'self' https://app.doubleword.ai https://api.doubleword.ai https://status.doubleword.ai https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com",
-    'frame-src https://www.youtube.com https://www.youtube-nocookie.com https://player.vimeo.com',
+    "connect-src 'self' https://app.doubleword.ai https://api.doubleword.ai https://status.doubleword.ai https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://api.zeroclick.io",
+    'frame-src https://www.youtube.com https://www.youtube-nocookie.com https://player.vimeo.com https://agents.doubleword.ai',
     "worker-src 'self' blob:",
     "frame-ancestors 'none'",
     "form-action 'self'",
@@ -64,8 +70,25 @@ export function middleware(request: NextRequest) {
   requestHeaders.set('x-nonce', nonce)
   requestHeaders.set('Content-Security-Policy', csp)
 
-  const response = NextResponse.next({request: {headers: requestHeaders}})
+  // Markdown negotiation for agents: a page request that prefers text/markdown
+  // gets the llms.txt index (which links the ZeroClick agent storefront). The
+  // llms.txt route sets `content-type: text/markdown` and `vary: accept` from
+  // the same Accept check. `.md` URLs, /llms.txt itself, API routes and the
+  // PostHog proxy keep their own responses.
+  const {pathname} = request.nextUrl
+  const markdown =
+    request.method === 'GET' &&
+    prefersMarkdown(request.headers.get('accept')) &&
+    pathname !== '/llms.txt' &&
+    !pathname.endsWith('.md') &&
+    !pathname.startsWith('/api/') &&
+    !pathname.startsWith('/ingest/')
+
+  const response = markdown
+    ? NextResponse.rewrite(new URL('/llms.txt', request.url), {request: {headers: requestHeaders}})
+    : NextResponse.next({request: {headers: requestHeaders}})
   response.headers.set('Content-Security-Policy', csp)
+  response.headers.set('link', STOREFRONT_LINK_HEADER)
   return response
 }
 
