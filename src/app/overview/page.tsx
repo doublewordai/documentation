@@ -357,6 +357,15 @@ export default async function HomePage() {
             >
               Dashboard
             </a>
+            {/* ZeroClick agent storefront badge, light or dark to match the theme */}
+            <a href="https://agents.doubleword.ai/?src=badge" data-zeroclick-badge title="Doubleword - Agent Storefront, powered by ZeroClick" className="dark:hidden">
+              <img src="https://agents.doubleword.ai/badge-light.svg" width="200" height="54"
+                   alt="Doubleword - Agent Storefront, powered by ZeroClick" style={{border: '0'}} />
+            </a>
+            <a href="https://agents.doubleword.ai/?src=badge" data-zeroclick-badge title="Doubleword - Agent Storefront, powered by ZeroClick" className="hidden dark:block">
+              <img src="https://agents.doubleword.ai/badge-dark.svg" width="200" height="54"
+                   alt="Doubleword - Agent Storefront, powered by ZeroClick" style={{border: '0'}} />
+            </a>
           </div>
         </footer>
       </div>

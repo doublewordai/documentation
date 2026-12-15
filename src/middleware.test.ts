@@ -74,3 +74,46 @@ describe("middleware matcher", () => {
     expect(matches("/doubleword.svg")).toBe(false);
   });
 });
+
+describe("ZeroClick agent storefront", () => {
+  const req = (url: string, accept?: string, method = "GET") =>
+    middleware(
+      new NextRequest(url, {
+        method,
+        headers: accept ? { accept } : {},
+      }),
+    );
+  const rewrite = (res: Response) => res.headers.get("x-middleware-rewrite");
+
+  it("allows the ZeroClick hosts in the CSP", () => {
+    const csp = cspFor();
+    expect(directive(csp, "script-src")).toContain("https://cdn.zeroclick.io");
+    expect(directive(csp, "connect-src")).toContain("https://api.zeroclick.io");
+    expect(directive(csp, "frame-src")).toContain("https://agents.doubleword.ai");
+    expect(directive(csp, "img-src")).toContain("https://agents.doubleword.ai");
+  });
+
+  it("sets the storefront link header", () => {
+    expect(req("https://docs.doubleword.ai/inference-api").headers.get("link")).toBe(
+      '<https://agents.doubleword.ai/llms.txt?src=link-header>; rel="alternate"; type="text/plain"; title="llms.txt"',
+    );
+  });
+
+  it("rewrites pages to llms.txt when markdown is preferred", () => {
+    for (const accept of ["text/markdown", "text/markdown, text/html;q=0.9"]) {
+      expect(rewrite(req("https://docs.doubleword.ai/inference-api/batch-inference", accept))).toBe(
+        "https://docs.doubleword.ai/llms.txt",
+      );
+    }
+  });
+
+  it("leaves HTML, .md, llms.txt, API and non-GET requests alone", () => {
+    const base = "https://docs.doubleword.ai";
+    expect(rewrite(req(`${base}/inference-api`, "text/html,text/markdown"))).toBeNull();
+    expect(rewrite(req(`${base}/inference-api`))).toBeNull();
+    expect(rewrite(req(`${base}/inference-api/batch-inference.md`, "text/markdown"))).toBeNull();
+    expect(rewrite(req(`${base}/llms.txt`, "text/markdown"))).toBeNull();
+    expect(rewrite(req(`${base}/api/models`, "text/markdown"))).toBeNull();
+    expect(rewrite(req(`${base}/inference-api`, "text/markdown", "POST"))).toBeNull();
+  });
+});

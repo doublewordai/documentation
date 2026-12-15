@@ -15,6 +15,7 @@ import { ConfigProvider } from "@/components/ConfigProvider";
 import PageEnhancer from "@/components/PageEnhancer";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
+import { AGENT_CALLOUT_HTML } from "@/lib/zeroclick";
 
 export const metadata: Metadata = {
   title: "Doubleword Documentation",
@@ -71,8 +72,18 @@ export default async function RootLayout({
               gtag('config', 'G-6ZH94Q0N57');
             `}
         </Script>
+        {/* ZeroClick: agentic commerce. The script needs the nonce: with
+            'strict-dynamic', CSP3 browsers ignore the host allowlist. */}
+        <link rel="alternate" type="text/plain"
+              href="https://agents.doubleword.ai/llms.txt?src=head-link" title="Doubleword agent storefront" />
+        <script async src="https://cdn.zeroclick.io/scripts/agents.js?site=sit_Y3YJwYkPI3BUFMzM7zoSk" data-site="sit_Y3YJwYkPI3BUFMzM7zoSk" nonce={nonce}></script>
       </head>
       <body className="antialiased">
+        <div
+          data-zeroclick-agentic-commerce="https://agents.doubleword.ai"
+          style={{position: "absolute", width: "1px", height: "1px", padding: "0", margin: "-1px", overflow: "hidden", clip: "rect(0,0,0,0)", whiteSpace: "normal", border: "0"}}
+          dangerouslySetInnerHTML={{ __html: AGENT_CALLOUT_HTML }}
+        />
         <ThemeProvider>
           <AuthProvider>
             <ConfigProvider>

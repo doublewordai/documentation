@@ -1,8 +1,9 @@
-import { NextResponse } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 import { defineQuery } from "next-sanity";
 import { sanityFetch } from "@/sanity/lib/client";
 import { getExternalDocsIndex, getExternalProducts } from "@/lib/external-docs";
 import { getModelArtifacts } from "@/lib/model-artifacts";
+import { AGENTIC_COMMERCE_LLMS_BLOCK, prefersMarkdown } from "@/lib/zeroclick";
 
 const ALL_DOCS_QUERY = defineQuery(`{
   "homepage": *[_type == "homepage"][0]{
@@ -46,7 +47,7 @@ type Doc = {
   categoryOrder: number;
 };
 
-export async function GET() {
+export async function GET(request: NextRequest) {
   const data = (await sanityFetch({
     query: ALL_DOCS_QUERY,
     params: {},
@@ -81,6 +82,9 @@ export async function GET() {
   }
 
   lines.push("All documentation pages are available as markdown by appending `.md` to any URL.");
+  lines.push("");
+
+  lines.push(AGENTIC_COMMERCE_LLMS_BLOCK);
   lines.push("");
 
   // Group docs by product, then by category (docs are pre-sorted by query)
@@ -151,7 +155,12 @@ export async function GET() {
 
   return new NextResponse(content, {
     headers: {
-      "Content-Type": "text/plain; charset=utf-8",
+      // Agents asking for markdown (directly, or via the page rewrite in
+      // middleware.ts) get the same content as text/markdown.
+      "Content-Type": prefersMarkdown(request.headers.get("accept"))
+        ? "text/markdown; charset=utf-8"
+        : "text/plain; charset=utf-8",
+      Vary: "accept",
     },
   });
 }
