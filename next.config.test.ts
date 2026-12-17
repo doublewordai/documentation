@@ -66,3 +66,24 @@ describe("HarborRL redirects", () => {
     );
   });
 });
+
+describe("old doc paths still crawled by Google (CON-177)", () => {
+  it("send each old path to its current page", async () => {
+    const redirects = await nextConfig.redirects?.();
+
+    expect(redirects).toEqual(
+      expect.arrayContaining([
+        {
+          source: "/docs/control-layer/admin/users-and-groups",
+          destination: "/control-layer/how-to/users-and-groups",
+          permanent: true,
+        },
+        {
+          source: "/inference-api/openclaw-setup",
+          destination: "/inference-api/integrations/openclaw",
+          permanent: true,
+        },
+      ]),
+    );
+  });
+});

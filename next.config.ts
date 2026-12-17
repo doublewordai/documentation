@@ -298,7 +298,44 @@ const nextConfig: NextConfig = {
       },
       {
         source: '/control-layer/usage/admin/users-and-groups',
-        destination: '/control-layer/admin/users-and-groups',
+        destination: '/control-layer/how-to/users-and-groups',
+        permanent: true,
+      },
+
+      // Old paths Google still crawls (CON-177)
+      {
+        source: '/control-layer/how-to/how-to/health-monitoring',
+        destination: '/control-layer/how-to/health-monitoring',
+        permanent: true,
+      },
+      {
+        source: '/docs/control-layer/admin/users-and-groups',
+        destination: '/control-layer/how-to/users-and-groups',
+        permanent: true,
+      },
+      {
+        source: '/docs/control-layer/admin/endpoints',
+        destination: '/control-layer/how-to/endpoints',
+        permanent: true,
+      },
+      {
+        source: '/docs/control-layer/reference/configuration',
+        destination: '/control-layer/reference/configuration',
+        permanent: true,
+      },
+      {
+        source: '/inference-api/guides/autobatcher',
+        destination: '/inference-api/autobatcher',
+        permanent: true,
+      },
+      {
+        source: '/inference-api/guides/batch-api',
+        destination: '/inference-api/batch-inference',
+        permanent: true,
+      },
+      {
+        source: '/inference-api/openclaw-setup',
+        destination: '/inference-api/integrations/openclaw',
         permanent: true,
       },
 

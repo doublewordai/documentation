@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { notFound, redirect } from "next/navigation";
+import { notFound, permanentRedirect, redirect } from "next/navigation";
 import { sanityFetch } from "@/sanity/lib/client";
 import { DOC_PAGE_QUERY, ALL_DOC_PAGE_PATHS_QUERY } from "@/sanity/lib/queries";
 import type { DocPage } from "@/sanity/types";
@@ -25,6 +25,7 @@ import {
   getModelArtifacts,
   renderModelArtifactMarkdown,
   getModelsIndexSections,
+  getModelsOverviewPath,
 } from "@/lib/model-artifacts";
 
 const SITE_URL = "https://docs.doubleword.ai";
@@ -219,6 +220,17 @@ export default async function DocPage({ params }: Props) {
     ? docSlug.slice("models/".length)
     : null;
   const modelArtifact = modelSlug ? await getModelArtifact(modelSlug) : null;
+  // A retired model's page goes to the catalog instead of a 404 (CON-177).
+  // An empty catalog means the models API failed, so never redirect then.
+  if (
+    modelSlug &&
+    !modelArtifact &&
+    !doc &&
+    !externalDocMatch &&
+    (await getModelArtifacts()).length > 0
+  ) {
+    permanentRedirect(getModelsOverviewPath());
+  }
   const isModelsOverview = productSlug === "inference-api" && docSlug === "models";
   const modelsOverviewArtifacts = isModelsOverview
     ? await getModelArtifacts()
