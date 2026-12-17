@@ -6,7 +6,13 @@ import {
   rewriteExternalMarkdownLinks,
 } from "@/lib/external-docs";
 import { fetchModelsServer } from "@/lib/models";
-import { getModelArtifact, getModelsIndexMarkdown, renderModelArtifactMarkdown } from "@/lib/model-artifacts";
+import {
+  getModelArtifact,
+  getModelArtifacts,
+  getModelsIndexMarkdown,
+  getModelsOverviewPath,
+  renderModelArtifactMarkdown,
+} from "@/lib/model-artifacts";
 import { coerceMarkdownContent } from "@/lib/portable-text";
 import { renderServerMarkdownTemplates } from "@/lib/server-markdown";
 
@@ -56,6 +62,14 @@ export async function GET(
 
   if (productSlug === "inference-api" && docSlug.startsWith("models/")) {
     const artifact = await getModelArtifact(docSlug.slice("models/".length));
+    // Same rule as the HTML page (CON-177): a retired model goes to the
+    // catalog with a 307, except when the list is empty (no API key).
+    if (!artifact && (await getModelArtifacts()).length > 0) {
+      return NextResponse.redirect(
+        new URL(`${getModelsOverviewPath()}.md`, request.url),
+        307,
+      );
+    }
     if (!artifact) {
       return NextResponse.json({ error: "Document not found" }, { status: 404 });
     }

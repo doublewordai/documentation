@@ -19,6 +19,8 @@ vi.mock("@/lib/models", () => ({
 
 vi.mock("@/lib/model-artifacts", () => ({
   getModelArtifact: vi.fn(async () => null),
+  getModelArtifacts: vi.fn(async () => []),
+  getModelsOverviewPath: vi.fn(() => "/inference-api/models"),
   getModelsIndexMarkdown: vi.fn(async () => "Generated model catalog"),
   renderModelArtifactMarkdown: vi.fn(() => ""),
 }));
@@ -34,7 +36,7 @@ vi.mock("@/lib/server-markdown", () => ({
 import { GET } from "./route";
 import { sanityFetch } from "@/sanity/lib/client";
 import { renderServerMarkdownTemplates } from "@/lib/server-markdown";
-import { getModelsIndexMarkdown } from "@/lib/model-artifacts";
+import { getModelArtifacts, getModelsIndexMarkdown } from "@/lib/model-artifacts";
 
 const sanityFetchMock = vi.mocked(sanityFetch);
 
@@ -220,5 +222,22 @@ describe("GET /api/markdown/[product]/[...slug]", () => {
     expect(response.status).toBe(200);
     expect(getModelsIndexMarkdown).toHaveBeenCalledWith(undefined);
     expect(await response.text()).toBe("Generated model catalog");
+  });
+});
+
+describe("retired model markdown (CON-177)", () => {
+  it("redirects a retired model to the catalog markdown with a 307", async () => {
+    vi.mocked(getModelArtifacts).mockResolvedValueOnce([{ slug: "live-model" }] as never);
+
+    const response = await getMarkdown("inference-api", ["models", "retired-model.md"]);
+
+    expect(response.status).toBe(307);
+    expect(response.headers.get("location")).toBe("http://localhost:3000/inference-api/models.md");
+  });
+
+  it("returns 404 instead of redirecting when the model list is empty", async () => {
+    const response = await getMarkdown("inference-api", ["models", "retired-model.md"]);
+
+    expect(response.status).toBe(404);
   });
 });
