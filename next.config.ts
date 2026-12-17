@@ -334,6 +334,11 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
+        source: '/control-layer/admin/users-and-groups',
+        destination: '/control-layer/how-to/users-and-groups',
+        permanent: true,
+      },
+      {
         source: '/inference-api/openclaw-setup',
         destination: '/inference-api/integrations/openclaw',
         permanent: true,

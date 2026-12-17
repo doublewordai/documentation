@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { notFound, permanentRedirect, redirect } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { sanityFetch } from "@/sanity/lib/client";
 import { DOC_PAGE_QUERY, ALL_DOC_PAGE_PATHS_QUERY } from "@/sanity/lib/queries";
 import type { DocPage } from "@/sanity/types";
@@ -221,7 +221,9 @@ export default async function DocPage({ params }: Props) {
     : null;
   const modelArtifact = modelSlug ? await getModelArtifact(modelSlug) : null;
   // A retired model's page goes to the catalog instead of a 404 (CON-177).
-  // An empty catalog means the models API failed, so never redirect then.
+  // Temporary (307): the model list can be 5 minutes stale, so a just-launched
+  // model must not get a redirect browsers cache forever. An empty list means
+  // no API key (local and preview builds), so never redirect then.
   if (
     modelSlug &&
     !modelArtifact &&
@@ -229,7 +231,7 @@ export default async function DocPage({ params }: Props) {
     !externalDocMatch &&
     (await getModelArtifacts()).length > 0
   ) {
-    permanentRedirect(getModelsOverviewPath());
+    redirect(getModelsOverviewPath());
   }
   const isModelsOverview = productSlug === "inference-api" && docSlug === "models";
   const modelsOverviewArtifacts = isModelsOverview
