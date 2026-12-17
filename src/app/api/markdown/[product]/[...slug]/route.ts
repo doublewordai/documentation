@@ -7,7 +7,6 @@ import {
 } from "@/lib/external-docs";
 import { fetchModelsServer } from "@/lib/models";
 import {
-  getModelArtifact,
   getModelArtifacts,
   getModelsIndexMarkdown,
   getModelsOverviewPath,
@@ -61,10 +60,12 @@ export async function GET(
   const docSlug = cleanSlug.join("/");
 
   if (productSlug === "inference-api" && docSlug.startsWith("models/")) {
-    const artifact = await getModelArtifact(docSlug.slice("models/".length));
-    // Same rule as the HTML page (CON-177): a retired model goes to the
-    // catalog with a 307, except when the list is empty (no API key).
-    if (!artifact && (await getModelArtifacts()).length > 0) {
+    const modelSlug = docSlug.slice("models/".length);
+    const artifacts = await getModelArtifacts();
+    const artifact = artifacts.find((a) => a.slug === modelSlug) ?? null;
+    // Same retired-model rule as the HTML page (CON-177): a 307 to the
+    // catalog, except when the list is empty (no API key).
+    if (!artifact && artifacts.length > 0) {
       return NextResponse.redirect(
         new URL(`${getModelsOverviewPath()}.md`, request.url),
         307,

@@ -18,7 +18,6 @@ vi.mock("@/lib/models", () => ({
 }));
 
 vi.mock("@/lib/model-artifacts", () => ({
-  getModelArtifact: vi.fn(async () => null),
   getModelArtifacts: vi.fn(async () => []),
   getModelsOverviewPath: vi.fn(() => "/inference-api/models"),
   getModelsIndexMarkdown: vi.fn(async () => "Generated model catalog"),
