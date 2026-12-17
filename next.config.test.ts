@@ -66,3 +66,13 @@ describe("HarborRL redirects", () => {
     );
   });
 });
+
+describe("redirects", () => {
+  it("never point at another redirect's source (CON-177)", async () => {
+    const redirects = (await nextConfig.redirects?.()) ?? [];
+    const sources = new Set(redirects.map((r) => r.source));
+
+    const chained = redirects.filter((r) => sources.has(r.destination));
+    expect(chained).toEqual([]);
+  });
+});

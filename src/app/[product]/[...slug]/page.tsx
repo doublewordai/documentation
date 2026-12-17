@@ -25,6 +25,7 @@ import {
   getModelArtifacts,
   renderModelArtifactMarkdown,
   getModelsIndexSections,
+  getModelsOverviewPath,
 } from "@/lib/model-artifacts";
 
 const SITE_URL = "https://docs.doubleword.ai";
@@ -219,6 +220,19 @@ export default async function DocPage({ params }: Props) {
     ? docSlug.slice("models/".length)
     : null;
   const modelArtifact = modelSlug ? await getModelArtifact(modelSlug) : null;
+  // A retired model's page goes to the catalog instead of a 404 (CON-177).
+  // Temporary (307): the model list can be 5 minutes stale, so a just-launched
+  // model must not get a redirect browsers cache forever. An empty list means
+  // no API key (local and preview builds), so never redirect then.
+  if (
+    modelSlug &&
+    !modelArtifact &&
+    !doc &&
+    !externalDocMatch &&
+    (await getModelArtifacts()).length > 0
+  ) {
+    redirect(getModelsOverviewPath());
+  }
   const isModelsOverview = productSlug === "inference-api" && docSlug === "models";
   const modelsOverviewArtifacts = isModelsOverview
     ? await getModelArtifacts()
