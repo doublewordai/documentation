@@ -311,8 +311,9 @@ export default async function DocPage({ params }: Props) {
       {ogJsonLd && (
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(ogJsonLd).replace(/</g, "\\u003c") }}
-        />
+        >
+          {JSON.stringify(ogJsonLd).replace(/</g, "\\u003c")}
+        </script>
       )}
       {/* Subtle grid pattern background */}
       <div
