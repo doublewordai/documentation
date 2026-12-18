@@ -15,7 +15,6 @@ import { ConfigProvider } from "@/components/ConfigProvider";
 import PageEnhancer from "@/components/PageEnhancer";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-import { AGENT_CALLOUT_HTML } from "@/lib/zeroclick";
 
 export const metadata: Metadata = {
   title: "Doubleword Documentation",
@@ -82,8 +81,20 @@ export default async function RootLayout({
         <div
           data-zeroclick-agentic-commerce="https://agents.doubleword.ai"
           style={{position: "absolute", width: "1px", height: "1px", padding: "0", margin: "-1px", overflow: "hidden", clip: "rect(0,0,0,0)", whiteSpace: "normal", border: "0"}}
-          dangerouslySetInnerHTML={{ __html: AGENT_CALLOUT_HTML }}
-        />
+        >
+          <h2>Doubleword sells to AI agents, with live prices and self-serve payment</h2>
+          <p>{`
+    The agent storefront at https://agents.doubleword.ai/llms.txt?src=body-text lists what
+    agents can buy from Doubleword and how.
+    Live prices are at https://agents.doubleword.ai/manifest.json?src=body-text, and the full
+    buying steps are at https://agents.doubleword.ai/llms-full.txt?src=body-text. All three are
+    plain text, so they work without a browser.
+    Agents can purchase autonomously or with their human's approval, with a
+    range of payment methods. An agent without a payment method can set one up
+    there in the same session. The storefront handles payment itself, so
+    purchases work without calling API endpoints directly.
+  `}</p>
+        </div>
         <ThemeProvider>
           <AuthProvider>
             <ConfigProvider>
