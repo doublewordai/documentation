@@ -29,6 +29,12 @@
     "alt": "BetterDB and Doubleword logos. Give your agents memory that remembers everything",
     "description": "BetterDB on Doubleword. Give your agents memory that remembers everything. Integration guide for running BetterDB with Doubleword's open-model inference API."
   },
+  "integrations/boat": {
+    "file": "boat-doubleword-integration.png",
+    "title": "boat on Doubleword",
+    "alt": "boat and Doubleword logos. Run coding agents in cloud sandboxes on open models",
+    "description": "boat on Doubleword. Run coding agents in cloud sandboxes on open models. Integration guide for running OpenCode in boat sandboxes with Doubleword's open-model inference API."
+  },
   "integrations/crewai": {
     "file": "crewai-doubleword-integration.png",
     "title": "CrewAI on Doubleword",
