@@ -41,7 +41,7 @@ overrides:
   sharp: ^0.35.4
   smol-toml: ^1.9.0
   source-map-js: ^1.2.2
-  tar: ^8.0.0
+  tar: ^8.2.3
   undici: ^7.29.1
   uuid: ^12.0.1
   valibot: ^1.4.2
@@ -6402,8 +6402,8 @@ packages:
   tar-stream@3.2.0:
     resolution: {integrity: sha512-ojzvCvVaNp6aOTFmG7jaRD0meowIAuPc3cMMhSgKiVWws1GyHbGd/xvnyuRKcKlMpt3qvxx6r0hreCNITP9hIg==}
 
-  tar@8.1.4:
-    resolution: {integrity: sha512-ECla8hXoVFtWxeDk4vZe7841EcAwLBP+W6YqKHZ95O+GEiyw5xI94UF6fKe4jTg+fa+njyf2iaBLtpn3zzPx/g==}
+  tar@8.2.3:
+    resolution: {integrity: sha512-we+Kl9CewW7UKfWyucbG0RaTM19pAroyV7nb1+/nW39rv04rj3Re08IAdsSACxGDbQLWbwTDuToWT0nWVJHBeQ==}
     engines: {node: '>=22'}
 
   teex@1.0.1:
@@ -9266,7 +9266,7 @@ snapshots:
       semver: 7.8.6
       skills: 1.5.11
       smol-toml: 1.9.0
-      tar: 8.1.4
+      tar: 8.2.3
       tar-fs: 3.1.2
       tar-stream: 3.2.0
       tinyglobby: 0.2.17
@@ -9406,7 +9406,7 @@ snapshots:
       get-it: 8.8.3
       json-stream-stringify: 3.1.6
       p-queue: 9.3.0
-      tar: 8.1.4
+      tar: 8.2.3
       tar-stream: 3.2.0
     transitivePeerDependencies:
       - bare-abort-controller
@@ -14340,7 +14340,7 @@ snapshots:
       - bare-buffer
       - react-native-b4a
 
-  tar@8.1.4: {}
+  tar@8.2.3: {}
 
   teex@1.0.1:
     dependencies:
